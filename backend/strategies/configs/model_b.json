@@ -1,0 +1,67 @@
+{
+    "model_id": "model_b_high_frequency",
+    "display_name": "Model B - High Frequency Edge Hunter",
+    "description": "Lower threshold, aggressive entries, faster exits, higher churn",
+    "enabled": true,
+    
+    "starting_capital": 10000.0,
+    "currency": "USD",
+    
+    "entry_rules": {
+        "min_edge_threshold": 0.03,
+        "min_signal_score": 45,
+        "min_persistence_ticks": 2,
+        "max_entries_per_game": 8,
+        "cooldown_seconds": 60,
+        "require_positive_momentum": false
+    },
+    
+    "exit_rules": {
+        "edge_compression_exit_threshold": 0.01,
+        "profit_target_pct": 0.08,
+        "stop_loss_pct": 0.06,
+        "time_based_exit_seconds": 300,
+        "trailing_stop_pct": 0.03
+    },
+    
+    "position_sizing": {
+        "base_size_pct": 0.015,
+        "max_position_pct": 0.04,
+        "kelly_fraction": 0.20,
+        "scale_with_edge": true,
+        "edge_scale_factor": 1.5
+    },
+    
+    "risk_limits": {
+        "max_daily_loss_pct": 0.08,
+        "max_exposure_pct": 0.25,
+        "max_trades_per_hour": 12,
+        "max_trades_per_day": 60,
+        "max_trades_per_game": 8,
+        "max_drawdown_pct": 0.15
+    },
+    
+    "filters": {
+        "min_liquidity_contracts": 30,
+        "max_spread_pct": 0.08,
+        "volatility_regime_allowed": ["low", "medium", "high"],
+        "min_game_progress": 0.05,
+        "max_game_progress": 0.98,
+        "allowed_leagues": ["NBA", "NCAA_M", "NCAA_W"]
+    },
+    
+    "trim_rules": {
+        "enable_trim": true,
+        "trim_at_profit_pct": 0.05,
+        "trim_size_pct": 0.60,
+        "trim_on_edge_decay": true,
+        "edge_decay_threshold": 0.02
+    },
+    
+    "circuit_breakers": {
+        "pause_on_consecutive_losses": 5,
+        "pause_duration_seconds": 300,
+        "pause_on_drawdown_pct": 0.08,
+        "auto_resume": true
+    }
+}
